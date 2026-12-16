@@ -38,15 +38,17 @@ jobs:
     if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/arena/7e3e46f7-afhashhsdghsadad')
     needs: test
     runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     permissions:
       pages: write
       id-token: write
     environment:
-      name: github-pages
+      # The default github-pages environment is restricted to main; keep it protected.
+      name: ${{ github.ref == 'refs/heads/main' && 'github-pages' || 'kira-pages-feature' }}
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - id: deployment
         uses: actions/deploy-pages@v4
