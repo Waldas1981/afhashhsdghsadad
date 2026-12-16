@@ -7,7 +7,7 @@ export const PRESETS = {
   vintage: { name: 'Vintage film', description: 'Warm, nostalgic grain', color: '#ffba7b', brightness: 1.04, contrast: 0.95, saturation: 0.85, hue: -5, tint: [255, 151, 75], tintOpacity: 0.22, vignette: 0.28, grain: 0.25, letterbox: true },
 };
 
-export const DEFAULTS = { preset: 'cinematic', intensity: 72, saturation: 100, contrast: 100, grain: 14, vignette: true, letterbox: false, ai: false, aiStrength: 70, aspect: 'original', quality: '1080', split: 50 };
+export const DEFAULTS = { preset: 'cinematic', intensity: 72, saturation: 100, contrast: 100, grain: 14, vignette: true, letterbox: false, ai: false, aiStrength: 70, aspect: 'original', quality: '1080', split: 50, speed: 1, transition: 'none', beatSync: false, speedLines: false };
 
 export const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 
@@ -202,6 +202,23 @@ export function renderFrame(canvas, source, settings, options = {}) {
       context.fillRect(-160, -160, width + 320, height + 320);
       context.restore();
     }
+  }
+
+  if (settings.speedLines) {
+    context.save(); context.strokeStyle = 'rgba(214,235,255,.38)'; context.lineWidth = Math.max(1, width / 900);
+    const frame = Number(options.frame) || 0;
+    for (let i = 0; i < 24; i++) { const angle = (i * 2.39996) + frame * 0.002; const distance = Math.min(width, height) * (0.30 + ((i * 37) % 100) / 220); const x = width / 2 + Math.cos(angle) * distance, y = height / 2 + Math.sin(angle) * distance; context.beginPath(); context.moveTo(x, y); context.lineTo(x + Math.cos(angle) * (35 + (i % 4) * 12), y + Math.sin(angle) * (35 + (i % 4) * 12)); context.stroke(); }
+    context.restore();
+  }
+
+  if (settings.beatSync && options.beat > 0) {
+    context.fillStyle = `rgba(255,125,194,${clamp(options.beat) * 0.18})`; context.fillRect(0, 0, width, height);
+  }
+
+  if (options.transitionAlpha > 0) {
+    const kind = options.transition || settings.transition;
+    context.fillStyle = kind === 'flash' ? `rgba(255,239,250,${clamp(options.transitionAlpha)})` : `rgba(5,6,11,${clamp(options.transitionAlpha)})`;
+    context.fillRect(0, 0, width, height);
   }
 
   if (settings.letterbox) {
