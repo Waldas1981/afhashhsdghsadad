@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.playwright/
+playwright-report/
+test-results/
+public/models/*.onnx
+public/wasm/
+.DS_Store
