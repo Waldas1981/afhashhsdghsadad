@@ -25,7 +25,7 @@ Kira is a no-install anime editor for GitHub Pages. Edit your own anime clips, o
 3. For new scenes, select **Generate scenes**, choose a local scene or a hosted ComfyUI engine, enter a prompt and generate. The local builder is immediately available without a server.
 4. Pick a look, compare, and click **Export edit**. No software installation is needed. The optional photo model fetches approximately 20 MB of model/runtime assets from the same site on first use; this is a browser download, not an application installation.
 
-The site is deployed from `main` by GitHub Actions. The expected Pages URL is `https://waldas1981.github.io/afhashhsdghsadad/` once Pages is enabled and the workflow has run. A pull request itself does not publish to Pages. Only edit media and music you own or have permission to use.
+The GitHub Pages URL is `https://waldas1981.github.io/afhashhsdghsadad/`. GitHub Actions publishes from `main` and from this active working branch while the pull request remains open; opening a pull request alone does not publish. Only edit media and music you own or have permission to use.
 
 ## Development
 

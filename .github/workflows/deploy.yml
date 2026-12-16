@@ -2,7 +2,7 @@ name: Test and deploy Kira
 
 on:
   push:
-    branches: [main]
+    branches: [main, arena/7e3e46f7-afhashhsdghsadad]
   pull_request:
   workflow_dispatch:
 
@@ -28,12 +28,12 @@ jobs:
           name: browser-test-results
           path: test-results
       - uses: actions/upload-pages-artifact@v3
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/arena/7e3e46f7-afhashhsdghsadad')
         with:
           path: dist
 
   deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/arena/7e3e46f7-afhashhsdghsadad')
     needs: test
     runs-on: ubuntu-latest
     permissions:

@@ -25,7 +25,7 @@
 2. Canvas handles image/video previews, deterministic color effects and procedural scene animation. The local scene builder uses prompt keywords to select artwork, seeded particles, pan/zoom/pulse motion and MediaRecorder; it is not a learned generator.
 3. The editor can submit an API-format workflow to a user-provided HTTPS/CORS-enabled ComfyUI endpoint, poll for completion and load the generated media. The standard default workflow uses `CheckpointLoaderSimple`, `CLIPTextEncode`, `EmptyLatentImage`, `KSampler`, `VAEDecode` and `SaveImage`; the checkpoint name must match what is installed on that endpoint. Custom workflows retain their checkpoint; standard text nodes and `KSampler` seeds are updated from the UI. Custom video nodes must output MP4/WebM for browser playback.
 4. The timeline supports up to eight clips, per-clip trimming and a 60-second rendered aggregate; speed, transitions, speed lines and beat pulses are applied to preview and export. Audio beat detection uses a local Web Audio energy-peak heuristic, not a trained beat model.
-5. GitHub Actions runs unit and real-browser tests and deploys static artifacts after changes reach `main`. No hosted inference service is provisioned.
+5. GitHub Actions runs unit and real-browser tests and deploys static artifacts from `main` and the active working branch while its pull request remains open. No hosted inference service is provisioned.
 
 ## Quality and safety
 
